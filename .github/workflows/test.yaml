@@ -21,13 +21,6 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    with:
-      runtime-paths: |
-        tap_eventbrite/**
-        tests/**
-        pyproject.toml
-        uv.lock
-        .github/workflows/**
     secrets:
       test-env: |
         TAP_EVENTBRITE_TOKEN=${{ secrets.TAP_EVENTBRITE_TOKEN }}
