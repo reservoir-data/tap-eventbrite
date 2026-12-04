@@ -125,7 +125,7 @@ env_list = [
 [tool.tox.env.dependencies]
 description = "check for unused, missing and transitive dependencies"
 dependency_groups = [ "dev" ]
-commands = [ [ "deptry", "." ] ]
+commands = [ [ "deptry", "src" ] ]
 [tool.tox.env.sync]
 description = "run tap"
 sync.commands = [ [ "tap-eventbrite", { replace = "posargs", default = [ "--config=ENV" ], extend = true } ] ]
@@ -133,8 +133,8 @@ sync.commands = [ [ "tap-eventbrite", { replace = "posargs", default = [ "--conf
 description = "type checks"
 dependency_groups = [ "testing", "typing" ]
 commands = [
-  [ "mypy", { replace = "posargs", default = [ "tap_eventbrite", "tests" ], extend = true } ],
-  [ "ty", "check", { replace = "posargs", default = [ "tap_eventbrite", "tests" ], extend = true } ],
+  [ "mypy", { replace = "posargs", default = [ "src", "tests" ], extend = true } ],
+  [ "ty", "check", { replace = "posargs", default = [ "src", "tests" ], extend = true } ],
 ]
 [tool.tox.env_run_base]
 runner = "uv-venv-lock-runner"
