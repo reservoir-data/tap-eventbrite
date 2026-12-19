@@ -22,7 +22,7 @@ class EventbritePaginator(JSONPathPaginator):
     def has_more(self, response: Response) -> bool:
         """Return True if there are more pages available."""
         pagination = response.json().get("pagination", {})
-        return pagination.get("has_more_items", False)  # type: ignore[no-any-return]
+        return pagination.get("has_more_items", False)  # mypy: ignore[no-any-return]
 
 
 class EventbriteStream(RESTStream[Any]):
@@ -32,7 +32,7 @@ class EventbriteStream(RESTStream[Any]):
     @property
     def url_base(self) -> str:
         """The API URL root, configurable via tap settings."""
-        return self.config["base_url"]  # type: ignore[no-any-return]
+        return self.config["base_url"]  # mypy: ignore[no-any-return]
 
     @override
     @property
